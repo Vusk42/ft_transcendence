@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+**/secrets/
+
+*.key
+*.crt
+certs/
+ssl/
+
+.vscode/*
+*.swp
+*.swo
+
+*.tmp
