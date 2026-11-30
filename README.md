@@ -123,17 +123,18 @@ TODO: diagram or short description of the services and how they communicate.
 
 ## Database Schema
 
-TODO: add a diagram (e.g. Mermaid) and describe each table.
+TODO: complete the diagram and describe each table.
 
-```mermaid
-erDiagram
-    USER {
-        int id PK
-        string email
-        string password_hash
-        string username
-        datetime created_at
-    }
+```
+┌──────────────────────────────┐
+│             user             │
+├──────────────────────────────┤
+│ PK  id             int       │
+│     email          string    │
+│     password_hash  string    │
+│     username       string    │
+│     created_at     datetime  │
+└──────────────────────────────┘
 ```
 
 | Table | Key fields | Relations |
