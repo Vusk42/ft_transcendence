@@ -83,6 +83,16 @@ TEMPLATES = [
 
 ASGI_APPLICATION = "config.asgi.application"
 
+# Channels (Websockets):
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [(env("REDIS_HOST", "redis"), int(env("REDIS_PORT", "6379")))],
+        },
+    },
+}
+
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
