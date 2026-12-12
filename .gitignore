@@ -6,6 +6,7 @@ secrets/
 **/secrets/
 
 package-lock.json
+node_modules
 
 *.key
 *.crt
