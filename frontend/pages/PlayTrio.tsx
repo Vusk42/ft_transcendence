@@ -1,11 +1,11 @@
 import { Button } from "../components/Button.tsx";
 
 function PlayTrio() {
-    return (
-        <>
-            
-        </>
-    );
+	return (
+		<>
+			
+		</>
+	);
 }
 
 export default PlayTrio;

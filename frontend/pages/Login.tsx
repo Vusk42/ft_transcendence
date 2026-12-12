@@ -1,11 +1,11 @@
 import { Button } from "../components/Button.tsx";
 
 function Login() {
-    return (
-        <>
-            
-        </>
-    );
+	return (
+		<>
+			
+		</>
+	);
 }
 
 export default Login;

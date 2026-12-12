@@ -1,11 +1,11 @@
 import { Button } from "../components/Button.tsx";
 
 function PlayDuo() {
-    return (
-        <>
-            
-        </>
-    );
+	return (
+		<>
+			
+		</>
+	);
 }
 
 export default PlayDuo;

@@ -1,11 +1,11 @@
 import { Button } from "../components/Button.tsx";
 
 function Profil() {
-    return (
-        <>
-            
-        </>
-    );
+	return (
+		<>
+			
+		</>
+	);
 }
 
 export default Profil;
