@@ -1,0 +1,23 @@
+{
+	"name": "frontend",
+	"version": "1.0.0",
+	"description": "transcendence",
+	"main": "server.js",
+	"type": "module",
+	"scripts": {
+		"dev": "vite --host 0.0.0.0",
+		"build": "vite build",
+		"preview": "vite preview"
+	},
+	"devDependencies": {
+		"@vitejs/plugin-react": "^6.1.0",
+		"@types/react": "^19.2.18",
+		"@types/react-dom": "^19.2.4",
+		"@types/node": "20.19.4",
+		"react-dom": "^19.2.8",
+		"react-router-dom": "^7.18.2",
+		"react": "^19.2.8",
+		"typescript": "5.8.3",
+		"vite": "^8.2.2"
+	}
+}
