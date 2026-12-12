@@ -5,6 +5,8 @@
 secrets/
 **/secrets/
 
+package-lock.json
+
 *.key
 *.crt
 certs/
