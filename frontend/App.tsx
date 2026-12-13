@@ -6,17 +6,23 @@ import Profil from "./pages/Profil";
 import PlayDuo from "./pages/PlayDuo";
 import PlayTrio from "./pages/PlayTrio";
 import Register from "./pages/Register";
+import PageNotFound from "./pages/404Page";
+import PrivacyTerms from "./pages/PrivacyTerms";
+
+import "./index.css";
 
 function App() {
 	return (
-        <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/playduo" element={<PlayDuo />} />
-                <Route path="/playtrio" element={<PlayTrio />} />
-                <Route path="/profil" element={<Profil />} />
-                <Route path="/register" element={<Register />} />
-        </Routes>
+	<Routes>
+		<Route path="/" element={<Home />} />
+		<Route path="/login" element={<Login />} />
+		<Route path="/playduo" element={<PlayDuo />} />
+		<Route path="/playtrio" element={<PlayTrio />} />
+		<Route path="/profil" element={<Profil />} />
+		<Route path="/register" element={<Register />} />
+		<Route path="/privacyterms" element={<PrivacyTerms />} />
+		<Route path="*" element={<PageNotFound/>} />
+	</Routes>
 	);
 }
 

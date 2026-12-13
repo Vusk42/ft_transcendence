@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 type ButtonVariant = "v1" | "v2" | "v3";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 	label: string;
 	variant?: ButtonVariant;
 	navigate?: () => void;
@@ -23,7 +23,7 @@ export function Button({
 	navigate,
 	className = "",
 	...props
-}: ButtonProps)
+}: Props)
 {
 	return (
 		<button className={`${base} ${variants[variant]} ${className}`} {...props} onClick={navigate}>
