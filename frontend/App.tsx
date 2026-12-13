@@ -8,6 +8,8 @@ import PlayTrio from "./pages/PlayTrio";
 import Register from "./pages/Register";
 import PageNotFound from "./pages/404Page";
 import PrivacyTerms from "./pages/PrivacyTerms";
+import Friends from "./pages/Friends";
+import Leaderboard from "./pages/Leaderboard";
 
 import "./index.css";
 
@@ -21,6 +23,8 @@ function App() {
 		<Route path="/profil" element={<Profil />} />
 		<Route path="/register" element={<Register />} />
 		<Route path="/privacyterms" element={<PrivacyTerms />} />
+		<Route path="/friends" element={<Friends />} />
+		<Route path="/leaderboard" element={<Leaderboard />} />
 		<Route path="*" element={<PageNotFound/>} />
 	</Routes>
 	);

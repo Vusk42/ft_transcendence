@@ -1,9 +1,14 @@
 import { Button } from "../components/Button.tsx";
+import { NavBarLogIn } from "../components/NavBarLogIn.tsx";
 
 function PlayDuo() {
 	return (
 		<>
-			PlayDuo
+			<NavBarLogIn/>
+			<Body>
+				PlayDuo
+			</Body>
+			<Footer/>
 		</>
 	);
 }

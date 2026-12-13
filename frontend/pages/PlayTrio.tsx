@@ -4,6 +4,7 @@ function PlayTrio() {
 	return (
 		<>
 			PlayTrio
+			<Footer/>
 		</>
 	);
 }

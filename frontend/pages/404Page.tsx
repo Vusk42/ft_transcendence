@@ -5,7 +5,7 @@ function PageNotFound() {
 	const navigate = useNavigate();
 
 	function Home()
-	{	navigate("/Home");	}
+	{	navigate("/");	}
 
 	return (
 		<>

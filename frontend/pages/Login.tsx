@@ -1,5 +1,9 @@
-import { Button } from "../components/Button.tsx";
 import { useNavigate } from "react-router-dom";
+
+import { Button } from "../components/Button.tsx";
+import { NavBarLogOut } from "../components/NavBarLogOut.tsx";
+import { Body } from "../components/Body.tsx";
+import { Footer } from "../components/Footer.tsx";
 
 function Login() {
 	const navigate = useNavigate();
@@ -9,8 +13,12 @@ function Login() {
 
 	return (
 		<>
-			Login
-			<Button label="Login" variant="v1" navigate={profil}/>
+			<NavBarLogOut/>
+			<Body>
+				Login
+				<Button label="Login" variant="v1" navigate={profil}/>
+			</Body>
+			<Footer/>
 		</>
 	);
 }
