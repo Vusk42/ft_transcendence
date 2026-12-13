@@ -2,27 +2,19 @@
 export function Footer ()
 {
 	return (
-		<div> coucou </div>
-		<footer class="bg-neutral-primary-soft rounded-base shadow-xs m-4">
-			<div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-			<span class="text-sm text-body sm:text-center">© 2026 <a href="https://flowbite.com/" class="hover:underline">Flowbite™</a>. All Rights Reserved.
-			</span>
-			<ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-body sm:mt-0">
-				<li>
-					<a href="#" class="hover:underline me-4 md:me-6">About</a>
-				</li>
-				<li>
-					<a href="#" class="hover:underline me-4 md:me-6">Privacy Policy</a>
-				</li>
-				<li>
-					<a href="#" class="hover:underline me-4 md:me-6">Licensing</a>
-				</li>
-				<li>
-					<a href="#" class="hover:underline">Contact</a>
-				</li>
-			</ul>
+		<>
+			<div class="bg-blue02">
+				<div class="relative flex py-5 items-center">
+					<div class="flex-grow border-t border-gray-400"></div>
+					<div class="flex-grow border-t border-gray-400"></div>
+				</div>
+				<div className="flex flex-col sm:flex-row sm:justify-center text-blue01 shadow-xl text-center">
+					<a href="#" className="p-2">2026 Tic Tac Toe All rights served</a>
+					<a href="#" className="p-2">By mrudloff, pswirgie, afons, mcommun, pcaplat</a>
+					<a href="/privacyterms" className="p-2">Privacy Policy - Terms of service</a>
+				</div>
 			</div>
-		</footer>
+		</>
 	);
 }
 
