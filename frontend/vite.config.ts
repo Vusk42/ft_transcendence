@@ -21,14 +21,7 @@ export default defineConfig({
         strictPort: true, 
         open: false, // Ne pas ouvrir automatiquement le navigateur
 		proxy: { // Rediriger les liens des APIs vers une url simplifiée et pointant vers le backend
-			// '/api/db': {
-			// 	target: 'http://backend:3000',
-			// 	changeOrigin: true
-			// },
-			// '/api/auth': {
-			// 	target: 'http://backend:3001',
-			// 	changeOrigin: true
-			// }
+			'/api': { target: 'http://backend:8000', changeOrigin: false },
 		}
     },
     build: {

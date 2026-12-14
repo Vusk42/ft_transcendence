@@ -7,6 +7,7 @@ interface Props extends InputHTMLAttributes<HTMLInputElement> {
 	placeholder?: string;
 	autoComplete?: string,
 	type?: string,
+	value?: unknown,
 }
 
 const base =
@@ -23,6 +24,7 @@ export function Input({
 	placeholder = "",
 	autoComplete = "",
 	type = "text",
+	value = "",
 	...props
 }: Props)
 {
@@ -34,7 +36,7 @@ export function Input({
 			autoComplete={`${autoComplete}`}
 			id={`${autoComplete}`}
 			type={`${type}`}
-			// label
+			value={`${value}`}
 		/>
 
 	</>

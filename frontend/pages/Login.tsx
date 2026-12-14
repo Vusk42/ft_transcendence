@@ -10,7 +10,7 @@ import { Body } from "../components/Body.tsx";
 import { Footer } from "../components/Footer.tsx";
 
 function Login() {
-	const [email, setUser] = useState("");
+	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const navigate = useNavigate();
 
@@ -39,16 +39,17 @@ function Login() {
 							<label className="block text-gray-700 text-sm font-bold mb-2">
 								Email
 							</label>
-							<Input placeholder="Email" autoComplete="email"/>
+							<Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" autoComplete="email"/>
 						</div>
 						<div className="mb-6">
 							<label className="block text-gray-700 text-sm font-bold mb-2">
 								Password
 							</label>
-							<Input placeholder="******************" autoComplete="username" type="password"/>
+							<Input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="******************" autoComplete="current-password" type="password"/>
 						</div>
 						<div className="flex items-center justify-between">
-							<Button label="Login" variant="v1" navigate={profil}/>
+							<button type="submit">coucou</button>
+							{/* <Button label="Login" variant="v1" type="submit" navigate={profil}/> */}
 							<a className="inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800" href="#">
 								Forgot Password?
 							</a>

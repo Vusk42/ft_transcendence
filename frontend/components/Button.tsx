@@ -26,7 +26,10 @@ export function Button({
 }: Props)
 {
 	return (
-		<button className={`${base} ${variants[variant]} ${className}`} {...props} onClick={navigate}>
+		<button
+			className={`${base} ${variants[variant]} ${className}`} {...props}
+			onClick={navigate}
+		>
 			{label}
 		</button>
 	);
