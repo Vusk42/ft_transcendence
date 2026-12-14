@@ -22,7 +22,8 @@ function Login() {
 			await api("/api/auth/login/", "POST", { email, password }); // 2. login
 			navigate("/profil");
 		} catch (error) {
-		console.error("Api error :", error);
+			alert("Invalid email or password");
+			console.error("Api error :", error);
 		}
 	}
 
