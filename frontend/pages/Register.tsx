@@ -1,5 +1,8 @@
-import { Button } from "../components/Button.tsx";
 import { useNavigate } from "react-router-dom";
+
+import { Button } from "../components/Button.tsx";
+import { Body } from "../components/Body.tsx";
+import { NavBarLogOut } from "../components/NavBarLogOut.tsx";
 
 function Register() {
 	const navigate = useNavigate();
@@ -9,8 +12,11 @@ function Register() {
 
 	return (
 		<>
-			Register
-			<Button label="submit" variant="v1" navigate={home}/>
+			<Body>
+				<NavBarLogOut/>
+				Register
+				<Button label="submit" variant="v1" navigate={home}/>
+			</Body>
 		</>
 	);
 }

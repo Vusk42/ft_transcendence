@@ -7,8 +7,8 @@ import { Footer } from "../components/Footer.tsx";
 function Friends() {
 	return (
 		<>
-			<NavBarLogIn/>
 			<Body>
+				<NavBarLogIn/>
 				Friends
 			</Body>
 			<Footer/>
