@@ -5,7 +5,7 @@ type InputVariant = "v1" | "v2" | "v3";
 interface Props extends InputHTMLAttributes<HTMLInputElement> {
 	variant?: InputVariant;
 	placeholder?: string;
-	autoComplete?: digit,
+	autoComplete?: string,
 	type?: string,
 }
 

@@ -1,4 +1,7 @@
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+
+import { api } from "../api/client.ts";
 
 import { Button } from "../components/Button.tsx";
 import { NavBarLogOut } from "../components/NavBarLogOut.tsx";
@@ -7,27 +10,34 @@ import { Body } from "../components/Body.tsx";
 import { Footer } from "../components/Footer.tsx";
 
 function Login() {
-	// const [username, setUser] = useState("");
+	const [email, setUser] = useState("");
+	const [password, setPassword] = useState("");
 	const navigate = useNavigate();
 
 	function profil()
 	{	navigate("/profil");	}
 
+	async function handleSubmit(e: React.FormEvent) {
+		e.preventDefault();
+		await api("/api/auth/csrf/");                              // 1. get csrftoken
+		await api("/api/auth/login/", "POST", { email, password }); // 2. login
+		navigate("/profil");
+	}
 	return (
 		<>
 			<Body>
 				<NavBarLogOut/>
 				Login
 				<div className="w-full max-w-xs">
-					<form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+					<form onSubmit={handleSubmit} className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4" method="post">
 						<div className="mb-4">
-							<label className="block text-gray-700 text-sm font-bold mb-2" for="username">
-								Username
+							<label className="block text-gray-700 text-sm font-bold mb-2">
+								Email
 							</label>
-							<Input placeholder="Username" autoComplete="username"/>
+							<Input placeholder="Email" autoComplete="email"/>
 						</div>
 						<div className="mb-6">
-							<label className="block text-gray-700 text-sm font-bold mb-2" for="password">
+							<label className="block text-gray-700 text-sm font-bold mb-2">
 								Password
 							</label>
 							<Input placeholder="******************" autoComplete="username" type="password"/>
