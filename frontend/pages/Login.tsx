@@ -14,9 +14,6 @@ function Login() {
 	const [password, setPassword] = useState("");
 	const navigate = useNavigate();
 
-	function profil()
-	{	navigate("/profil");	}
-
 	async function handleSubmit(e: React.FormEvent) {
 		try
 		{
@@ -28,28 +25,34 @@ function Login() {
 		console.error("Api error :", error);
 		}
 	}
+
 	return (
 		<>
 			<Body>
 				<NavBarLogOut/>
 				Login
 				<div className="w-full max-w-xs">
-					<form onSubmit={handleSubmit} className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4" method="post">
+					<form
+						onSubmit={handleSubmit}
+						className="form bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
+						method="post">
 						<div className="mb-4">
 							<label className="block text-gray-700 text-sm font-bold mb-2">
 								Email
 							</label>
+							{/* <input value={email} onChange={(e) => setEmail(e.target.value)}/> */}
 							<Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" autoComplete="email"/>
 						</div>
 						<div className="mb-6">
 							<label className="block text-gray-700 text-sm font-bold mb-2">
 								Password
 							</label>
+							{/* <input value={password} onChange={(e) => setPassword(e.target.value)}/> */}
 							<Input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="******************" autoComplete="current-password" type="password"/>
 						</div>
 						<div className="flex items-center justify-between">
-							<button type="submit">coucou</button>
-							{/* <Button label="Login" variant="v1" type="submit" navigate={profil}/> */}
+							{/* <button type="submit">coucou</button> */}
+							<Button label="Login" variant="v1" type="submit"/>
 							<a className="inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800" href="#">
 								Forgot Password?
 							</a>
