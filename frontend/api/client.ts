@@ -23,6 +23,7 @@ export async function api(path: string, method = "GET", body?: unknown) {
 		if (csrf)
 			headers["X-CSRFToken"] = csrf;
 	}
+
 	const res = await fetch(path, {
 		method,
 		headers,
@@ -31,6 +32,7 @@ export async function api(path: string, method = "GET", body?: unknown) {
 	});
 	if (!res.ok)
 		throw new Error(`HTTP ${res.status}`);
+
 	return res.json();
 }
 

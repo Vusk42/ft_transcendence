@@ -18,10 +18,15 @@ function Login() {
 	{	navigate("/profil");	}
 
 	async function handleSubmit(e: React.FormEvent) {
-		e.preventDefault();
-		await api("/api/auth/csrf/");                              // 1. get csrftoken
-		await api("/api/auth/login/", "POST", { email, password }); // 2. login
-		navigate("/profil");
+		try
+		{
+			e.preventDefault();
+			await api("/api/auth/csrf/");                              // 1. get csrftoken
+			await api("/api/auth/login/", "POST", { email, password }); // 2. login
+			navigate("/profil");
+		} catch (error) {
+		console.error("Api error :", error);
+		}
 	}
 	return (
 		<>
