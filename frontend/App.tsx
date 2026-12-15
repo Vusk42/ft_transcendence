@@ -11,6 +11,11 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Friends from "./pages/Friends";
 import Leaderboard from "./pages/Leaderboard";
+import Settings from "./pages/Settings";
+import UserProfile from "./pages/UserProfile";
+import Chat from "./pages/Chat";
+import Play from "./pages/Play";
+import Dashboard from "./pages/Dashboard";
 
 import "./index.css";
 
@@ -27,11 +32,15 @@ function App() {
 		<Route path="/terms" element={<Terms />} />
 		<Route path="/friends" element={<Friends />} />
 		<Route path="/leaderboard" element={<Leaderboard />} />
+		<Route path="/leaderboard" element={<Leaderboard />} />
+		<Route path="/settings" element={<Settings />} />
+		<Route path="/users/:username" element={<UserProfile />} />
+		<Route path="/chat" element={<Chat />} />
+		<Route path="/play" element={<Play />} />
+		<Route path="/dashboard" element={<Dashboard />} />
 		<Route path="*" element={<PageNotFound/>} />
 	</Routes>
 	);
 }
 
 export default App;
-
-
