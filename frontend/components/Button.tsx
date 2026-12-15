@@ -1,11 +1,10 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes } from "react";
 
 type ButtonVariant = "v1" | "v2" | "v3";
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 	label: string;
 	variant?: ButtonVariant;
-	navigate?: () => void;
 }
 
 const base =
@@ -20,15 +19,15 @@ const variants: Record<ButtonVariant, string> = {
 export function Button({
 	label,
 	variant = "v1",
-	navigate,
 	className = "",
+	type = "button",
 	...props
 }: Props)
 {
 	return (
 		<button
+			type={type}
 			className={`${base} ${variants[variant]} ${className}`} {...props}
-			onClick={navigate}
 		>
 			{label}
 		</button>

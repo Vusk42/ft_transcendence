@@ -10,7 +10,7 @@ function PrivacyTerms() {
 	return (
 		<>
 			Privacy Policy and Terms of service <br/>
-			<Button label="Home" variant="v1" navigate={Home}/>
+			<Button label="Home" variant="v1" onClick={Home}/>
 		</>
 	);
 }

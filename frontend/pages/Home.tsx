@@ -22,8 +22,8 @@ function Home() {
 					Transcendence
 				</h1>
 				Tic tac toe 2.0 <br/>
-				<Button label="Register" variant="v1" navigate={register}/>
-				<Button label="Login" variant="v1" navigate={login}/>
+				<Button label="Register" variant="v1" onClick={register}/>
+				<Button label="Login" variant="v1" onClick={login}/>
 			</Body>
 			<Footer/>
 		</>

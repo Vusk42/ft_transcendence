@@ -10,7 +10,7 @@ function PageNotFound() {
 	return (
 		<>
 			404 Page not found <br/>
-			<Button label="Home" variant="v1" navigate={Home}/>
+			<Button label="Home" variant="v1" onClick={Home}/>
 		</>
 	);
 }

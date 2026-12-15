@@ -15,7 +15,7 @@ function Register() {
 			<Body>
 				<NavBarLogOut/>
 				Register
-				<Button label="submit" variant="v1" navigate={home}/>
+				<Button label="submit" variant="v1" onClick={home}/>
 			</Body>
 		</>
 	);

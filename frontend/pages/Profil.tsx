@@ -18,8 +18,8 @@ function Profil() {
 		<>
 			<NavBarLogIn/>
 			<Body>
-				<Button label="playDuo" variant="v1" navigate={playDuo}/>
-				<Button label="playTrio" variant="v1" navigate={playTrio}/>
+				<Button label="playDuo" variant="v1" onClick={playDuo}/>
+				<Button label="playTrio" variant="v1" onClick={playTrio}/>
 			</Body>
 			<Footer/>
 		</>
