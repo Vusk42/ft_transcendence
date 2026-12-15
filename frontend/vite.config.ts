@@ -3,6 +3,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+const apiTarget = process.env.API_TARGET ?? 'http://backend:8000'
+
 export default defineConfig({
 	plugins: [
 		react(),
@@ -20,12 +22,15 @@ export default defineConfig({
 		strictPort: true, 
 		open: false,
 		proxy: {
-			// /api/* goes to the backend, except our own source files (api/client.ts)
-			'^/api/(?!.*\\.tsx?(\\?|$))': {
-				target: 'http://127.0.0.1:8000', // replace by 'http://backend:8000' for Django
-				changeOrigin: false
+			'/api': {
+				target: apiTarget,
+ 				changeOrigin: false
+ 			},
+			'/ws': {
+				target: apiTarget,
+				ws: true
 			},
-		}
+ 		}
 	},
 	build: {
 		outDir: 'dist',
