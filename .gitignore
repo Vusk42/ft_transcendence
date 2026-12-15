@@ -5,7 +5,6 @@
 secrets/
 **/secrets/
 
-package-lock.json
 frontend/node_modules
 node_modules
 dist
