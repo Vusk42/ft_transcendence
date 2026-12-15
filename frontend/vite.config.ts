@@ -19,7 +19,8 @@ export default defineConfig({
 		strictPort: true, 
 		open: false,
 		proxy: {
-			'/api': {
+			// /api/* goes to the backend, except our own source files (api/client.ts)
+			'^/api/(?!.*\\.tsx?(\\?|$))': {
 				target: 'http://127.0.0.1:8000', // replace by 'http://backend:8000' for Django
 				changeOrigin: false
 			},
