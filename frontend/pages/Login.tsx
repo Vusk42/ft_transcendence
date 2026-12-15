@@ -15,8 +15,8 @@ function Login() {
 		try
 		{
 			e.preventDefault();
-			await api("/api/auth/csrf/");                              // 1. get csrftoken
-			await api("/api/auth/login/", "POST", { email, password }); // 2. login
+			await api("/auth/csrf/");
+			await api("/auth/login/", "POST", { email, password });
 			navigate("/profil");
 		} catch (error) {
 			alert("Invalid email or password");
