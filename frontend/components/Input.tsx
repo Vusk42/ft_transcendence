@@ -1,13 +1,9 @@
-import type { InputHTMLAttributes, ReactNode } from "react";
+import type { InputHTMLAttributes } from "react";
 
 type InputVariant = "v1" | "v2" | "v3";
 
 interface Props extends InputHTMLAttributes<HTMLInputElement> {
 	variant?: InputVariant;
-	placeholder?: string;
-	autoComplete?: string,
-	type?: string,
-	value?: unknown,
 }
 
 const base =
@@ -21,10 +17,6 @@ const variants: Record<InputVariant, string> = {
 export function Input({
 	variant = "v1",
 	className = "",
-	placeholder = "",
-	autoComplete = "",
-	type = "text",
-	value = "",
 	...props
 }: Props)
 {
@@ -32,11 +24,6 @@ export function Input({
 		<>
 		<input
 			className={`${base} ${variants[variant]} ${className}`} {...props}
-			placeholder={`${placeholder}`}
-			autoComplete={`${autoComplete}`}
-			id={`${autoComplete}`}
-			type={`${type}`}
-			value={`${value}`}
 		/>
 
 	</>

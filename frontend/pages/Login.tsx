@@ -38,18 +38,18 @@ function Login() {
 						className="form bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
 						method="post">
 						<div className="mb-4">
-							<label className="block text-gray-700 text-sm font-bold mb-2">
+							<label htmlFor="email" className="block text-gray-700 text-sm font-bold mb-2">
 								Email
 							</label>
 							{/* <input value={email} onChange={(e) => setEmail(e.target.value)}/> */}
-							<Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" autoComplete="email"/>
+							<Input id="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" autoComplete="email"/>
 						</div>
 						<div className="mb-6">
-							<label className="block text-gray-700 text-sm font-bold mb-2">
+							<label htmlFor="password" className="block text-gray-700 text-sm font-bold mb-2">
 								Password
 							</label>
 							{/* <input value={password} onChange={(e) => setPassword(e.target.value)}/> */}
-							<Input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="******************" autoComplete="current-password" type="password"/>
+							<Input id="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="******************" autoComplete="current-password" type="password"/>
 						</div>
 						<div className="flex items-center justify-between">
 							{/* <button type="submit">coucou</button> */}
