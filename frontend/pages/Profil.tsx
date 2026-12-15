@@ -1,9 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
 import { Button } from "../components/Button.tsx";
-import { NavBarLogIn } from "../components/NavBarLogIn.tsx";
-import { Body } from "../components/Body.tsx";
-import { Footer } from "../components/Footer.tsx";
 
 function Profil() {
 	const navigate = useNavigate();
@@ -16,12 +13,8 @@ function Profil() {
 
 	return (
 		<>
-			<NavBarLogIn/>
-			<Body>
-				<Button label="playDuo" variant="v1" onClick={playDuo}/>
-				<Button label="playTrio" variant="v1" onClick={playTrio}/>
-			</Body>
-			<Footer/>
+			<Button label="playDuo" variant="v1" onClick={playDuo}/>
+			<Button label="playTrio" variant="v1" onClick={playTrio}/>
 		</>
 	);
 }

@@ -1,12 +1,5 @@
-import { Footer } from "../components/Footer.tsx";
-
 function PlayTrio() {
-	return (
-		<>
-			PlayTrio
-			<Footer/>
-		</>
-	);
+	return <h1>PlayTrio</h1>;
 }
 
 export default PlayTrio;
