@@ -12,6 +12,9 @@ down:
 logs:
 	$(COMPOSE) logs -f
 
+logs-frontend:
+	$(COMPOSE) logs -f frontend
+
 clean:
 	$(COMPOSE) down -v --remove-orphans
 

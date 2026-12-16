@@ -21,5 +21,6 @@ from config.views import health
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('wel/', ReactView.as_view(), name="react-view"),
     path("api/health/", health, name="health"),
 ]

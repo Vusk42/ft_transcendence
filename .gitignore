@@ -5,6 +5,10 @@
 secrets/
 **/secrets/
 
+frontend/node_modules
+node_modules
+dist
+
 *.key
 *.crt
 certs/
