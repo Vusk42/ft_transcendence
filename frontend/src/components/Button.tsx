@@ -8,12 +8,12 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-	"rounded-lg px-4 py-2 font-medium transition focus:outline-none focus:ring-2";
+	"rounded-full px-10 py-4 text-lg font-medium font-v00 transition focus:outline-none focus:ring-2 shadow-[4px_4px_8px_#c3cddf,-4px_-4px_8px_#ffffff] transition-colors duration-200 active:bg-blue-600 active:text-white hover:bg-blue03 hover:text-white";
 
 const variants: Record<ButtonVariant, string> = {
-	v1: "bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-400 shadow-xl",
-	v2: "bg-gray-100 text-gray-800 hover:bg-gray-200 focus:ring-gray-300",
-	v3: "bg-red-600 text-white hover:bg-red-700 focus:ring-red-400",
+	v1: "bg-blue02 text-blue-600",
+	v2: "",
+	v3: "",
 };
 
 export function Button({

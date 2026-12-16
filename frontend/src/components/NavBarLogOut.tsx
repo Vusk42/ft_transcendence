@@ -2,11 +2,13 @@
 export function NavBarLogOut ()
 {
 	return (
-		<nav className="flex flex-col sm:flex-row
-				sm:justify-between text-creamy00 bg-blue00
-				shadow-xl">
-			<span className="p-2">Welcome to Tic tac Toe 2.0</span>
-		</nav>
+		<header>
+			<nav className="bg-blue03 w-full p-2 shadow-xl text-center text-white">
+				<div className="font-v00 text-2xl font-bold">
+					Tic tac Toe 2.0
+				</div>
+			</nav>
+		</header>
 	);
 }
 

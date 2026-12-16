@@ -26,8 +26,8 @@ function Login() {
 
 	return (
 		<>
-			Login
-			<div className="w-full max-w-xs">
+			<div className="mt-4 font-oi text-center text-xl text-gray00">Login</div>
+			<div className="mt-8 gap-5 grid grid-cols-1 w-100 justify-center item-center mx-auto">
 				<form
 					onSubmit={handleSubmit}
 					className="form bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4"
@@ -55,6 +55,7 @@ function Login() {
 					</div>
 				</form>
 			</div>
+			
 		</>
 	);
 }

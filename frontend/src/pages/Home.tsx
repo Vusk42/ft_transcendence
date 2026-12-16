@@ -13,12 +13,10 @@ function Home() {
 
 	return (
 		<>
-			<h1 className="text-3xl font-bold underline">
-				Transcendence
-			</h1>
-			Tic tac toe 2.0 <br/>
-			<Button label="Register" variant="v1" onClick={register}/>
-			<Button label="Login" variant="v1" onClick={login}/>
+			<div className="mt-8 gap-5 grid grid-cols-2 w-100 justify-center item-center mx-auto">
+				<Button label="Register" variant="v1" onClick={register}/>
+				<Button label="Login" variant="v1" onClick={login}/>
+			</div>
 		</>
 	);
 }

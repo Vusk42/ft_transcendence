@@ -4,5 +4,19 @@
   --color-blue00: #7ea4d6;
   --color-blue01: #7b8da5;
   --color-blue02: #ddecff;
+  --color-blue03: #78b2ff;
   --color-creamy00: #fefae0;
+  --color-gray00: #494949;
+  --font-v00: "nunito";
+  --font-v01: "oi";
+}
+
+@font-face {
+    font-family: "oi";
+    src: url("assets/fonts/Oi/Oi-Regular.ttf");
+}
+
+@font-face {
+    font-family: "nunito";
+    src: url("assets/fonts/Nunito/Nunito-VariableFont_wght.ttf");
 }
