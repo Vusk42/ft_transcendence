@@ -67,3 +67,15 @@ async def test_anonymous_is_closed_full_stack():
         headers=[(b"origin", b"http://localhost")],
     )
     await assert_closed_unauthenticated(communicator)
+
+@pytest.mark.asyncio
+async def test_unknown_origin_is_refused():
+    communicator = WebsocketCommunicator(
+        application,
+        "/ws/ping/",
+        headers=[(b"origin", b"https://example.example")],
+    )
+
+    connected, _ = await communicator.connect()
+
+    assert not connected
