@@ -88,7 +88,14 @@ CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
         "CONFIG": {
-            "hosts": [(env("REDIS_HOST", "redis"), int(env("REDIS_PORT", "6379")))],
+            "hosts": [
+                {
+                    "host": env("REDIS_HOST", "redis"),
+                    "port": int(env("REDIS_PORT", "6379")),
+                    # channels_redis blocks 5s on reads, redis-py's default timeout is also 5s
+                    "socket_timeout": None,
+                }
+            ],
         },
     },
 }
