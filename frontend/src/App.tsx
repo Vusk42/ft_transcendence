@@ -17,6 +17,7 @@ import UserProfile from "./pages/UserProfile";
 import Chat from "./pages/Chat";
 import Play from "./pages/Play";
 import Dashboard from "./pages/Dashboard";
+import WsTest from "./pages/WsTest";
 
 import "./index.css";
 
@@ -39,6 +40,7 @@ function App() {
 			<Route path="/chat" element={<Chat />} />
 			<Route path="/play" element={<Play />} />
 			<Route path="/dashboard" element={<Dashboard />} />
+			<Route path="/ws-test" element={<WsTest />} />
 			<Route path="*" element={<PageNotFound/>} />
 		</Route>
 	</Routes>
