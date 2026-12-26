@@ -6,15 +6,25 @@ OFF = False
 ON = True
 
 class Party:
-    def __init__(self, high: int, length: int, players: list[Player]):
-        self.high: int = high
-        self.length: int = length
+    def __init__(self, players: list[Player]):
         self.players: list[Player] = players
-        self.current_player = 0
         self.number_of_player: int = len(players)
+        self.high: int = self.initialisation_high(self.number_of_player)
+        self.length: int = self.initialisation_length(self.number_of_player)
         self.map: list[list[str]] = self.initialisation_map()
+        self.current_player = 0
         self.winner: Player
         self.state: bool = ON
+
+    def initialisation_high(self, number_of_player: int) -> int:
+        if (number_of_player == 2):
+            return 3
+        return 4
+
+    def initialisation_length(self, number_of_player: int) -> int:
+        if (number_of_player == 2):
+            return 3
+        return 4
 
     def initialisation_map(self) -> list[list[str]]:
         i : int = 0
