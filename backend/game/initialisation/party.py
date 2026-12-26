@@ -13,7 +13,8 @@ class Party:
         self.length: int = self.initialisation_length(self.number_of_player)
         self.map: list[list[str]] = self.initialisation_map()
         self.current_player = 0
-        self.winner: Player
+        self.winner: Player | None = None
+        self.is_draw = False
         self.state: bool = ON
 
     def initialisation_high(self, number_of_player: int) -> int:
@@ -102,6 +103,7 @@ class Party:
                     count += 1
 
         if (count == 0):
+            self.is_draw = True
             raise GameOver("Draw")
 
 
