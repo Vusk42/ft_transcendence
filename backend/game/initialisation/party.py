@@ -20,6 +20,7 @@ class Party:
         # win settings
         self.winner: Player | None = None
         self.is_draw = False
+        self.winning_cells: list[tuple[int, int]] | None = None
 
         # Party state
         self.state: bool = ON
@@ -60,11 +61,13 @@ class Party:
         # right diagonal
         if (j + 2 < self.length):
             if (self.map[i+1][j+1] == player and self.map[i+2][j+2] == player):
+                self.winning_cells = [(i,j), (i+1,j+1), (i+2,j+2)]
                 return True
 
         # left diagonal
         if (j - 2 >= 0):
             if (self.map[i+1][j-1] == player and self.map[i+2][j-2] == player):
+                self.winning_cells = [(i,j), (i+1,j-1), (i+2,j-2)]
                 return True
 
         return False
@@ -76,6 +79,7 @@ class Party:
             return False
 
         if (self.map[i+1][j] == player and self.map[i+2][j] == player):
+                self.winning_cells = [(i,j), (i+1,j), (i+2,j)]
                 return True
 
         return False
@@ -87,6 +91,7 @@ class Party:
             return False
 
         if (self.map[i][j+1] == player and self.map[i][j+2] == player):
+            self.winning_cells = [(i,j), (i,j+1), (i,j+2)]
             return True
 
         return False
