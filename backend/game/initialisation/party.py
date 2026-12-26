@@ -7,15 +7,25 @@ ON = True
 
 class Party:
     def __init__(self, players: list[Player]):
-        self.players: list[Player] = players
-        self.number_of_player: int = len(players)
+        # Initialisation map
         self.high: int = self.initialisation_high(self.number_of_player)
         self.length: int = self.initialisation_length(self.number_of_player)
         self.map: list[list[str]] = self.initialisation_map()
+
+        # player information
+        self.players: list[Player] = players
+        self.number_of_player: int = len(players)
         self.current_player = 0
+        
+        # win settings
         self.winner: Player | None = None
         self.is_draw = False
+
+        # Party state
         self.state: bool = ON
+
+
+# ---- INITIALISATION MAP ----
 
     def initialisation_high(self, number_of_player: int) -> int:
         if (number_of_player == 2):
@@ -37,7 +47,8 @@ class Party:
             tab.append(tmp)
         return tab
 
-    # ---- CHECK VICTORY AND DRAW ----
+
+# ---- CHECK VICTORY AND DRAW ----
 
     #check if someone win in diagonal
     def diagonal(self, player: str, i: int, j: int) -> bool:
@@ -81,7 +92,7 @@ class Party:
         return False
 
     # Check if the game is ended by a win or draw.
-    def checkState(self) -> None:
+    def check_state(self) -> None:
         i = 0
         count = 0
         for i in range (self.high):
@@ -107,8 +118,10 @@ class Party:
             raise GameOver("Draw")
 
 
+# ---- GAME GESTION ----
+
     # Update the state of the map
-    def applyMove(self, player_id, col, row) -> None:
+    def apply_move(self, player_id, col, row) -> None:
 
         # check errors
         if (self.state == OFF):
@@ -137,7 +150,7 @@ class Party:
 
         # check if a player won
         try:
-            self.checkState()
+            self.check_state()
         except GameOver as e:
             self.state = OFF
 
