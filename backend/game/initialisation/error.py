@@ -1,11 +1,14 @@
+class InvalidMoveFormat(Exception):
+    code = "INVALID_FORMAT"
+
 class NotAvaible(Exception):
-    pass
+    code = "CELL_OCCUPIED"
 
 class OutOfBound(Exception):
-    pass
+    code = "OUT_OF_BOUND"
 
 class NotPlayerTurn(Exception):
-    pass
+    code = "NOT_PLAYER_TURN"
 
 class GameOver(Exception):
-    pass
+    code = "GAME_OVER"
