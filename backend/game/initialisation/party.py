@@ -16,17 +16,18 @@ class Party:
         self.players: list[Player] = players
         self.number_of_player: int = len(players)
         self.current_player = 0
-        
+
         # win settings
         self.winner: Player | None = None
         self.is_draw = False
         self.winning_cells: list[tuple[int, int]] | None = None
 
         # Party state
+        self.available_cells: list[tuple[int, int]] = self.initialisation_cells()
         self.state: bool = ON
 
 
-# ---- INITIALISATION MAP ----
+# ---- INITIALISATIONS ----
 
     def initialisation_high(self, number_of_player: int) -> int:
         if (number_of_player == 2):
@@ -48,6 +49,11 @@ class Party:
             tab.append(tmp)
         return tab
 
+    def initialisation_cells(self) -> list[tuple[int, int]]:
+        return [(row, col)
+            for row in range(self.high)
+            for col in range(self.length)
+            if self.map[row][col] == "0"]
 
 # ---- CHECK VICTORY AND DRAW ----
 
@@ -109,8 +115,8 @@ class Party:
                 
                 if (self.map[i][j] == "O" and (self.diagonal("O", i, j) or self.vertical("O", i, j) or self.horizontal("O", i, j))):
                     self.winner = self.players[1]
-
                     raise GameOver("Player two win.")
+
                 if (self.map[i][j] == "/" and (self.diagonal("/", i, j) or self.vertical("/", i, j) or self.horizontal("/", i, j))):
                     self.winner = self.players[2]
                     raise GameOver("Player three win.")
@@ -153,10 +159,14 @@ class Party:
             case 2:
                 self.map[row][col] = "/"
 
+        # supress the cell in the availables
+        self.available_cells.remove((row, col))
+
         # check if a player won
         try:
             self.check_state()
         except GameOver as e:
+            self.available_cells.clear()
             self.state = OFF
 
         # update the player's turn
