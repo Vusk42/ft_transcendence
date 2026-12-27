@@ -171,3 +171,83 @@ class Party:
 
         # update the player's turn
         self.current_player = (self.current_player + 1) % self.number_of_player
+
+
+# ---- SERVER GESTION ----
+
+    #Sauvegarde the party
+    def from_py(self) -> dict:
+        #creation player_data
+        player_data = []
+        for p in self.players:
+            player_dict = {"number": p.number, "name": p.name}
+            player_data.append(player_dict)
+
+        #creation map
+        row = []
+        for r in self.map:
+            row.append(r)
+
+        #creation winning cells
+        if self.winning_cells == None:
+            winning_cells = None
+        else:
+            winning_cells = []
+            for w in self.winning_cells:
+                winning_cells.append(w)
+
+        #creation availables cells
+        available_cells = []
+        for cell in self.available_cells:
+            available_cells.append(cell)
+
+        #creation of the data for server
+        dict_json: dict = {"players": player_data,
+                      "map": row,
+                      "current_player": self.current_player,
+                      "state": self.state,
+                      "winner": None if self.winner == None else self.players.index(self.winner), #check if there is a winner or not
+                      "is_draw": self.is_draw,
+                      "winning_cells": winning_cells,
+                      "available_cells": available_cells}
+
+        return dict_json
+
+
+    #Exist in case the server crashs or other and we need to rebuild a party
+    @classmethod # -> to call without object because if the server crashs or other, we must be allowed to rebuild the party without recreating a party.
+    def from_json(cls, data: dict):
+        #recuperation players
+        player_data = []
+        for p in data["players"]:
+            player = Player(p["number"], p["name"])
+            player_data.append(player)
+
+        party: Party = cls(player_data)
+
+        #recuperation map
+        map = []
+        for row in data["map"]:
+            map.append(row)
+        party.map = map
+
+        #recuperation winning_cells
+        winning_cells = []
+        for winning in data["winning_cells"]:
+            tmp = tuple(winning)
+            winning_cells.append(tmp)
+
+        #recuperation availables_cells
+        available_cells = []
+        for winning in data["avaible_cells"]:
+            tmp = tuple(winning)
+            available_cells.append(tmp)
+
+        party.current_player = data["current_player"]
+        party.state = data["state"]
+        party.winner = data["winner"]
+        party.is_draw = data["is_draw"]
+        party.winning_cells = winning_cells
+        party.available_cells = available_cells
+
+        return party
