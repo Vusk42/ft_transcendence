@@ -1,4 +1,4 @@
-from error import NotAvaible, OutOfBound, NotPlayerTurn, GameOver, InvalidMoveFormat, NotEnoughPlayer, TooManyPlayers
+from error import NotAvailable, OutOfBound, NotPlayerTurn, GameOver, InvalidMoveFormat, NotEnoughPlayer, TooManyPlayers
 from player import Player
 
 # Macro for state of the party
@@ -17,6 +17,7 @@ class Party:
         self.players: list[Player] = players
         self.number_of_player: int = len(players)
         self.current_player = 0
+        self.eliminated: list[Player] = []
 
         # Initialisation map
         self.high: int = self.initialisation_high(self.number_of_player)
@@ -154,7 +155,7 @@ class Party:
             raise OutOfBound("You are out of bounds.")
 
         if (self.map[row][col] != "0"):
-            raise NotAvaible("A player already played on this case.")
+            raise NotAvailable("A player already played on this case.")
 
         # update the map
         match self.current_player:
@@ -178,6 +179,23 @@ class Party:
         # update the player's turn
         self.current_player = (self.current_player + 1) % self.number_of_player
 
+    def next_player(self) -> None:
+        self.current_player = (self.current_player + 1) % self.number_of_player
+        while self.current_player in self.eliminated:
+            self.current_player = (self.current_player + 1) % self.number_of_player
+
+    def removePlayer(self, player_id: int) -> None:
+        for search in self.players:
+            if (player_id == search.id):
+                self.eliminated.append(search)
+
+        if len(self.players) - len(self.eliminated) == 1:
+            for index, player in enumerate(self.players):
+                if index not in self.eliminated:
+                    self.winner = player
+                    self.state = OFF
+                    self.available_cells = []
+                    raise GameOver("Win with forfeit")
 
 # ---- SERVER GESTION ----
 
@@ -186,7 +204,7 @@ class Party:
         #creation player_data
         player_data = []
         for p in self.players:
-            player_dict = {"number": p.number, "name": p.name}
+            player_dict = {"id": p.id, "name": p.name}
             player_data.append(player_dict)
 
         #creation map
@@ -226,7 +244,7 @@ class Party:
         #recuperation players
         player_data = []
         for p in data["players"]:
-            player = Player(p["number"], p["name"])
+            player = Player(p["id"], p["name"])
             player_data.append(player)
 
         party: Party = cls(player_data)
@@ -245,7 +263,7 @@ class Party:
 
         #recuperation availables_cells
         available_cells = []
-        for winning in data["avaible_cells"]:
+        for winning in data["available_cells"]:
             tmp = tuple(winning)
             available_cells.append(tmp)
 
