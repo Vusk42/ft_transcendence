@@ -1,4 +1,4 @@
-from error import NotAvaible, OutOfBound, NotPlayerTurn, GameOver, InvalidMoveFormat
+from error import NotAvaible, OutOfBound, NotPlayerTurn, GameOver, InvalidMoveFormat, NotEnoughPlayer, TooManyPlayers
 from player import Player
 
 # Macro for state of the party
@@ -7,15 +7,21 @@ ON = True
 
 class Party:
     def __init__(self, players: list[Player]):
-        # Initialisation map
-        self.high: int = self.initialisation_high(self.number_of_player)
-        self.length: int = self.initialisation_length(self.number_of_player)
-        self.map: list[list[str]] = self.initialisation_map()
+        # Check if we can init a party
+        if (len(players) < 2):
+            raise NotEnoughPlayer("Not enough player")
+        elif (len(players) > 3):
+            raise TooManyPlayers("Too many player")
 
         # player information
         self.players: list[Player] = players
         self.number_of_player: int = len(players)
         self.current_player = 0
+
+        # Initialisation map
+        self.high: int = self.initialisation_high(self.number_of_player)
+        self.length: int = self.initialisation_length(self.number_of_player)
+        self.map: list[list[str]] = self.initialisation_map()
 
         # win settings
         self.winner: Player | None = None
@@ -175,8 +181,8 @@ class Party:
 
 # ---- SERVER GESTION ----
 
-    #Sauvegarde the party
-    def from_py(self) -> dict:
+    #Backup the party
+    def backup(self) -> dict:
         #creation player_data
         player_data = []
         for p in self.players:
@@ -214,9 +220,9 @@ class Party:
         return dict_json
 
 
-    #Exist in case the server crashs or other and we need to rebuild a party
+    #Exist in case the server crashes or other and we need to rebuild a party
     @classmethod # -> to call without object because if the server crashs or other, we must be allowed to rebuild the party without recreating a party.
-    def from_json(cls, data: dict):
+    def restore(cls, data: dict):
         #recuperation players
         player_data = []
         for p in data["players"]:
