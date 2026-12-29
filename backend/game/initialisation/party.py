@@ -177,7 +177,7 @@ class Party:
             self.state = OFF
 
         # update the player's turn
-        self.current_player = (self.current_player + 1) % self.number_of_player
+        self.next_player()
 
     def next_player(self) -> None:
         self.current_player = (self.current_player + 1) % self.number_of_player
@@ -185,17 +185,25 @@ class Party:
             self.current_player = (self.current_player + 1) % self.number_of_player
 
     def removePlayer(self, player_id: int) -> None:
+        #check if the player is not already eliminated
+        for check in self.eliminated:
+            if player_id == check.id:
+                return
+
         for search in self.players:
             if (player_id == search.id):
                 self.eliminated.append(search)
 
-        if len(self.players) - len(self.eliminated) == 1:
-            for index, player in enumerate(self.players):
-                if index not in self.eliminated:
-                    self.winner = player
-                    self.state = OFF
-                    self.available_cells = []
-                    raise GameOver("Win with forfeit")
+        remaining = []
+        for remain in self.players:
+            if remain not in self.eliminated: 
+                remaining.append(remain)
+
+        if len(remaining) == 1:
+            self.winner = remaining[0]
+            self.state = OFF
+            self.available_cells = []
+            raise GameOver("Win with forfeit")
 
 # ---- SERVER GESTION ----
 
